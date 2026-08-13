@@ -1,1 +1,27 @@
 
+name: 本山バイオマス運転号機変更通知
+
+on:
+  schedule:
+    # 毎月1日・10日・20日 0:00 UTC = 9:00 JST（4〜10月のみ実行）
+    - cron: "0 0 1,10,20 4-10 *"
+  workflow_dispatch: {}  # 手動実行用（テストに使えます）
+
+jobs:
+  send-notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Send notification email
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+        run: python send_notification.py
