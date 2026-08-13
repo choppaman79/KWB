@@ -14,9 +14,9 @@ today = today_obj.strftime("%Y年%m月%d日")
 gouki = GOUKI_BY_DAY.get(today_obj.day, "")
 
 subject = f"【通知】本山バイオマス 運転号機変更のお知らせ({gouki})"
-body = f"""管理課迫 様
+body = f"""担当者の皆様
 
-本日 {today} は、本山バイオマス(Volter 40)の運転号機を「{gouki}」に切り替える日です。
+本日 {today} は、本山バイオマス(KWB)の運転号機を「{gouki}」に切り替える日です。
 運転号機の切り替え作業をお願いいたします。
 
 ※このメールは自動送信です(4月〜10月・毎月1日/10日/20日 朝9:00 JST)。
